@@ -1,0 +1,26 @@
+# Byte-compiled / cache files
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Jupyter / IPython history
+.ipynb_checkpoints/
+
+# Environment / virtualenv
+.env/
+.venv/
+env/
+venv/
+*.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Data files (optional)
+data/zomato.csv
+
+# IDE files
+.vscode/
+.idea/
