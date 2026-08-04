@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cuisine Recommender</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito&family=Quicksand:wght@600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="title-bar">
+    <h1>Welcome to Dishcovery</h1>
+    </div>
+    <div class="container">
+        <form method="POST">
+        <input type="text" name="cuisine" placeholder="Cuisine (e.g., Chinese)" value="{{ user_input }}" required>
+        <select name="location">
+            <option value="">-- Select Location --</option>
+            {% for loc in locations %}
+                <option value="{{ loc }}">{{ loc }}</option>
+            {% endfor %}
+        </select>
+        <label><input type="checkbox" name="veg_only"> Veg Only</label>
+        <input type="number" name="max_cost" placeholder="Max cost(₹)">
+        <input type="number" step="0.1" name="min_rating" placeholder="Minimum Rating (e.g. 3.5)">
+
+        <select name="online_order">
+            <option value="">-- Online Order --</option>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+        </select>
+
+        <select name="book_table">
+            <option value="">-- Book Table --</option>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+        </select>
+
+        <button type="submit">Search</button>
+    </form>
+
+    {% if prediction %}
+      <h2>Top Restaurants</h2>
+      <ul>
+        {% for item in prediction %}
+        <li>
+        <strong>{{ item['name'] }}</strong>
+        <div class="details-box">
+            Location: {{ item['location'] }}<br>
+            Cuisines: {{ item['cuisines'] }}<br>
+            Type: {{ item['rest_type'] }}<br>
+            Cost for two: ₹{{ item['approx_cost(for two people)'] }}<br>
+            Rating: {{ item['rate'] }}<br>
+            Online Order: {{ item['online_order'] }}<br>
+            Book Table: {{ item['book_table'] }}
+        </div>
+        </li>
+
+        {% endfor %}
+      </ul>
+    {% endif %}
+    </div>
+</body>
+</html>
